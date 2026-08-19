@@ -48,6 +48,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 img { max-width: 100%; display: block; }
@@ -156,9 +157,16 @@ p:last-child { margin-bottom: 0; }
   position: sticky;
   top: 0;
   z-index: 50;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(12, 14, 17, 0.86);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
 }
 
 .site-header .container {
@@ -549,7 +557,8 @@ section { padding: 96px 0; }
 
 /* ---------------------------------- Table (Leistungen) ---------------------------------- */
 
-.service-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.service-table { width: 100%; border-collapse: collapse; margin-top: 8px; min-width: 480px; }
 .service-table th, .service-table td {
   text-align: left;
   padding: 18px 20px;
