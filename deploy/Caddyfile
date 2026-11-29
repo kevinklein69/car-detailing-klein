@@ -1,0 +1,38 @@
+# Interner Webserver für Car Detailing Klein (läuft hinter einem vorgeschalteten Caddy, der HTTPS übernimmt).
+{
+	auto_https off
+	admin off
+	servers {
+		# echte Besucher-IP vom vorgeschalteten Caddy übernehmen (für den Spamschutz des Formulars)
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Anfrageformular
+	handle /api/* {
+		request_body {
+			max_size 32KB
+		}
+		reverse_proxy anfrage:3000
+	}
+
+	# Website
+	handle {
+		root * /srv
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=86400"
+		try_files {path} {path}.html
+		file_server
+	}
+}

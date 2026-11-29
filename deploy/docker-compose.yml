@@ -1,0 +1,38 @@
+# Website Car Detailing Klein + Anfrageformular, auf demselben Server wie Stempfy / Klein Digitalisierung.
+#
+#   Internet ─443─▶ Caddy aus Stempfy ─▶ cdk-web (Caddy, Port 80) ─┬─ /api/* ─▶ cdk-anfrage (Node, Port 3000) ─▶ SMTP
+#                                                                  └─ alles andere: statische Website
+#
+# Der Stempfy-Caddy hält die Ports 80/443 und die Zertifikate; dieses Projekt öffnet keine Ports nach außen.
+# Start (im Ordner deploy/):  docker compose up -d --build
+# Einstellungen in deploy/.env (Vorlage: .env.example).
+name: car-detailing-klein
+
+services:
+  web:
+    container_name: cdk-web
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - anfrage
+    networks:
+      - default
+      - stempfy   # damit der Stempfy-Caddy „cdk-web“ erreicht
+
+  anfrage:
+    container_name: cdk-anfrage
+    build: ../server
+    restart: unless-stopped
+    environment:
+      SMTP_URL: ${SMTP_URL:?SMTP_URL in deploy/.env setzen}
+      MAIL_FROM: ${MAIL_FROM:-CarDetailingKlein@outlook.com}
+      MAIL_TO: ${MAIL_TO:-CarDetailingKlein@outlook.com}
+      TRUST_PROXY: '1'
+    # kein Port nach außen – nur cdk-web greift zu
+
+networks:
+  stempfy:
+    external: true
+    name: ${STEMPFY_NETWORK:-stempfy_default}
