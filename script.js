@@ -163,3 +163,58 @@ if (form) {
   if (result === 'gesendet') setStatus('success', 'Danke für deine Anfrage! Ich melde mich so schnell wie möglich bei dir.');
   if (result === 'fehler') setStatus('error', `Die Anfrage konnte nicht gesendet werden. ${FALLBACK}`);
 }
+
+// Preise nach Fahrzeugklasse
+const picker = document.querySelector('.class-picker');
+let currentClass = null;
+if (picker) {
+  const options = Array.from(picker.querySelectorAll('.class-option'));
+  const priceEls = document.querySelectorAll('.js-price');
+  const format = (n) => Number(n).toLocaleString('de-DE');
+
+  const select = (option, focus = false) => {
+    const index = Number(option.dataset.class);
+    options.forEach((o) => {
+      const active = o === option;
+      o.setAttribute('aria-checked', String(active));
+      o.tabIndex = active ? 0 : -1;
+    });
+    if (focus) option.focus();
+    currentClass = option.dataset.label.replace('&amp;', '&');
+    priceEls.forEach((el) => {
+      const value = el.dataset.prices.split(',')[index];
+      if (el.textContent === format(value)) return;
+      el.textContent = format(value);
+      el.classList.remove('is-changing');
+      void el.offsetWidth; // Animation neu starten
+      el.classList.add('is-changing');
+    });
+  };
+
+  options.forEach((o) => o.addEventListener('click', () => select(o)));
+
+  // Pfeiltasten wie bei Radio-Buttons
+  picker.addEventListener('keydown', (e) => {
+    const i = options.indexOf(document.activeElement);
+    if (i < 0) return;
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    select(options[(i + step + options.length) % options.length], true);
+  });
+
+  const initial = options.find((o) => o.getAttribute('aria-checked') === 'true');
+  if (initial) currentClass = initial.dataset.label.replace('&amp;', '&');
+}
+
+// „Anfragen“ bei einem Paket: Formular schon passend vorausfüllen
+document.querySelectorAll('[data-service]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const service = document.getElementById('cf-service');
+    const message = document.getElementById('cf-message');
+    if (service) service.value = btn.dataset.service;
+    if (message && !message.value.trim() && currentClass) {
+      message.value = `Fahrzeugklasse: ${currentClass}\n`;
+    }
+  });
+});

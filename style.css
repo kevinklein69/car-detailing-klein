@@ -315,7 +315,7 @@ section { padding: 96px 0; }
   height: 34px;
   border-radius: 50%;
   object-fit: cover;
-  object-position: 50% 15%;
+  object-position: 50% 30%;
 }
 
 .hero h1 {
@@ -1145,4 +1145,118 @@ section { padding: 96px 0; }
 @media (max-width: 640px) {
   .contact-form { padding: 26px 20px; }
   .field-row { grid-template-columns: 1fr; }
+}
+
+/* ---------- Preise nach Fahrzeugklasse ---------- */
+
+.class-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 56px;
+}
+
+.class-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 20px 14px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s, background-color .2s, color .2s;
+}
+
+.class-option:hover { border-color: var(--gold); }
+
+.class-icon {
+  width: 66px;
+  height: 27px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  transition: color .2s;
+}
+
+.class-option strong { font-size: 1rem; }
+.class-option span { font-size: 0.82rem; color: var(--muted); }
+
+.class-option[aria-checked="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+.class-option[aria-checked="true"] .class-icon { color: var(--gold); }
+.class-option[aria-checked="true"] span { color: rgba(255, 255, 255, 0.65); }
+
+.price-subhead {
+  margin: 0 0 28px;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.price-subhead span { font-weight: 500; color: var(--muted); }
+
+.js-price { font-weight: inherit; }
+.js-price.is-changing { animation: price-pop .35s ease; }
+
+@keyframes price-pop {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+.price-list {
+  max-width: 780px;
+  margin: 64px auto 0;
+}
+
+.price-list ul {
+  margin: 0;
+  padding: 8px 28px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.price-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.price-list li:first-child { border-top: 0; }
+
+.price-name { display: flex; flex-direction: column; font-weight: 600; }
+.price-name small { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+
+.price-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.price-value > span,
+.price-value small { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+
+.note a { color: var(--gold-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .class-picker { grid-template-columns: repeat(2, 1fr); margin-bottom: 44px; }
+}
+
+@media (max-width: 640px) {
+  .class-option { padding: 16px 10px 14px; }
+  .class-option span { font-size: 0.76rem; }
+  .price-list ul { padding: 4px 18px; }
+  .price-value { font-size: 1.05rem; }
 }
