@@ -16,29 +16,38 @@ mit Links zu WhatsApp und E-Mail – es geht also keine Anfrage still verloren.
 
 ## Einrichtung
 
-1. **DNS:** Die Domain zeigt per A-Eintrag auf den Server.
+Server: `stempfy` (91.98.117.237), Projekt unter `/opt/car-detailing-klein`. Domain: `car-detailing-klein.de` (DNS bei INWX).
+
+1. **DNS bei INWX:** `car-detailing-klein.de` per A-Eintrag auf `91.98.117.237`, `www` ebenfalls
+   (A-Eintrag auf dieselbe IP oder CNAME auf `car-detailing-klein.de`). Alte Einträge, die auf Vercel zeigen, löschen.
 
 2. **Repository auf den Server holen und Zugangsdaten eintragen:**
 
    ```bash
-   git clone https://github.com/kevinklein69/car-detailing-klein.git && cd car-detailing-klein/deploy
-   cp .env.example .env
+   cd /opt && git clone https://github.com/kevinklein69/car-detailing-klein.git && cd car-detailing-klein/deploy
+   cp .env.example .env && chmod 600 .env
    nano .env   # SMTP_URL mit dem Postfach-Passwort
    docker network ls | grep stempfy   # Netzwerkname prüfen, ggf. STEMPFY_NETWORK anpassen
    docker compose up -d --build
    ```
 
-3. **Im Stempfy-Projekt** die Domain an `cdk-web` weiterreichen – in `deploy/Caddyfile` ergänzen
-   (Domain anpassen):
+3. **Domain im Stempfy-Caddy anbinden** (ohne Neustart; Stempfy bindet `deploy/sites/*.caddy` ein):
 
-   ```
-   deine-domain.de {
+   ```bash
+   cat > /opt/stempfy/deploy/sites/car-detailing-klein.caddy <<'CADDY'
+   car-detailing-klein.de {
    	encode zstd gzip
    	reverse_proxy cdk-web:80
    }
+
+   www.car-detailing-klein.de {
+   	redir https://car-detailing-klein.de{uri} permanent
+   }
+   CADDY
+   cd /opt/stempfy && docker compose -f docker-compose.prod.yml exec web caddy reload --config /etc/caddy/Caddyfile
    ```
 
-   Danach im Stempfy-Ordner: `docker compose -f docker-compose.prod.yml up -d --build web`
+   Erst anlegen, wenn die DNS-Einträge auf den Server zeigen – sonst schlägt die Zertifikatsabfrage fehl.
 
 4. **Testen:** Website aufrufen, Formular absenden – die Mail kommt an `MAIL_TO`.
    Bei Problemen: `docker compose logs anfrage`.
@@ -46,7 +55,7 @@ mit Links zu WhatsApp und E-Mail – es geht also keine Anfrage still verloren.
 ## Aktualisieren
 
 ```bash
-cd car-detailing-klein && git pull && cd deploy && docker compose up -d --build
+cd /opt/car-detailing-klein && git pull && cd deploy && docker compose up -d --build
 ```
 
 ## Lokal entwickeln
