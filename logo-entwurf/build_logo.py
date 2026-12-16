@@ -150,6 +150,25 @@ def icon(bg="#151311", main="#f4efe6", size=512, radius=112, fill=0.78):
 """
 
 
+def share_image():
+    """Vorschaubild 1200×630 für WhatsApp/Facebook: Logo auf dunklem Grund."""
+    inner = logo("#f4efe6", "#c6a567", filled=True)
+    w = int(inner.split('viewBox="0 14 ')[1].split()[0])
+    lw = 820
+    lh = lw * 102 / w
+    inner = inner.replace('<svg xmlns="http://www.w3.org/2000/svg" ',
+                          f'<svg x="{(1200 - lw) / 2:g}" y="{(630 - lh) / 2 - 30:g}" width="{lw}" height="{lh:g}" ', 1)
+    inner = inner.replace("<title>Car Detailing Klein</title>\n", "")
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<defs><radialGradient id="bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#2a2622"/><stop offset="1" stop-color="#0d0c0b"/></radialGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+{inner}
+<rect x="540" y="470" width="120" height="2" fill="#c6a567"/>
+<text x="600" y="520" text-anchor="middle" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="500" letter-spacing="6" fill="#f4efe6">FAHRZEUGAUFBEREITUNG IN WEIDEN</text>
+</svg>
+"""
+
+
 FILES = {
     # Hauptlogo für helle Hintergründe (Konturschrift)
     "logo-hell.svg": logo("#1c1a17", "#8a6a2e", speed_col="#b8954f"),
@@ -164,6 +183,8 @@ FILES = {
     "icon.svg": icon(),
     # Profilbild (Instagram, Facebook, WhatsApp, Google): quadratisch, Platz für runden Ausschnitt
     "profilbild.svg": icon(radius=0, fill=0.56),
+    # Vorschaubild beim Teilen der Website (wird als JPG exportiert)
+    "teilen-1200x630.svg": share_image(),
 }
 
 if __name__ == "__main__":
