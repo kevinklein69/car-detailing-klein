@@ -139,8 +139,8 @@ def logo(main, accent, filled=False, speed_col="#d9bf86", title="Car Detailing K
 """
 
 
-def icon(bg="#151311", main="#f4efe6", size=512, radius=112):
-    s = size / 130 * 0.78
+def icon(bg="#151311", main="#f4efe6", size=512, radius=112, fill=0.78):
+    s = size / 130 * fill
     off = (size - 130 * s) / 2
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" role="img" aria-label="Car Detailing Klein">
 {defs()}
@@ -162,6 +162,8 @@ FILES = {
     "logo-klein-dunkel.svg": logo("#f4efe6", "#c6a567", filled=True),
     # Bildzeichen / App-Icon / Favicon
     "icon.svg": icon(),
+    # Profilbild (Instagram, Facebook, WhatsApp, Google): quadratisch, Platz für runden Ausschnitt
+    "profilbild.svg": icon(radius=0, fill=0.56),
 }
 
 if __name__ == "__main__":
