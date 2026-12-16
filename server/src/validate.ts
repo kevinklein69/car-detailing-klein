@@ -10,6 +10,7 @@ export const SERVICES = [
   'Keramikversiegelung',
   'Lederpflege',
   'Kratzerentfernung',
+  'Angebot: Innen + Handwäsche',
   'Noch unsicher – bitte beraten',
 ] as const;
 

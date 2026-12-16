@@ -70,6 +70,7 @@
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Keramikversiegelung" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 585, "priceCurrency": "EUR" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lederpflege" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 55, "priceCurrency": "EUR" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kratzerentfernung" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 20, "priceCurrency": "EUR" } },
+      { "@type": "Offer", "name": "Angebot: Innenaufbereitung + Qualitätshandwäsche", "itemOffered": { "@type": "Service", "name": "Innenaufbereitung und Qualitätshandwäsche" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 149, "priceCurrency": "EUR" }, "validThrough": "2026-12-31" },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pflegepaket Basis" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 245, "priceCurrency": "EUR" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pflegepaket Premium" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 300, "priceCurrency": "EUR" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pflegepaket Deluxe" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 760, "priceCurrency": "EUR" } }
@@ -79,6 +80,13 @@
 </script>
 </head>
 <body>
+
+<!-- Befristetes Angebot: verschwindet nach dem Datum in data-until automatisch (script.js) -->
+<a href="#angebot" class="promo-bar" data-until="2026-12-31">
+  <span class="promo-tag">Angebot</span>
+  <span>Innenaufbereitung + Handwäsche ab&nbsp;149&nbsp;€ – nur bis 31.12.</span>
+  <span class="promo-arrow" aria-hidden="true">→</span>
+</a>
 
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
@@ -319,6 +327,27 @@
             <strong>Van &amp; großes SUV</strong>
             <span>z. B. VW Bus, BMW X5</span>
           </button>
+      </div>
+
+      <div class="offer" id="angebot" data-until="2026-12-31">
+        <div class="offer-text">
+          <span class="badge">Angebot · nur bis 31.12.</span>
+          <h3>Innen &amp; außen frisch ins neue Jahr</h3>
+          <p>Innenaufbereitung und Qualitätshandwäsche in einem Termin – rund 10 % günstiger als einzeln gebucht.</p>
+          <ul>
+            <li>Absaugen des gesamten Innenraums</li>
+            <li>Fleckenbehandlung, Verkleidungen &amp; Scheiben innen</li>
+            <li>Handwäsche nach der Zwei-Eimer-Methode inkl. Felgen</li>
+            <li>Trocknung mit Mikrofasertüchern &amp; Reifenpflege</li>
+          </ul>
+        </div>
+        <div class="offer-buy">
+          <p class="offer-old">einzeln <s><span class="js-price" data-prices="165,195,225,270">195</span> €</s></p>
+          <p class="plan-price"><span>ab</span> <b class="js-price" data-prices="149,175,199,239">175</b> €</p>
+          <p class="offer-note">für deine gewählte Fahrzeugklasse</p>
+          <a href="#kontakt" class="btn btn-gold" data-service="Angebot: Innen + Handwäsche">Angebot anfragen</a>
+          <a href="https://wa.me/4915120069255?text=Hallo%20Erik%2C%20ich%20interessiere%20mich%20f%C3%BCr%20das%20Angebot%20Innenaufbereitung%20%2B%20Handw%C3%A4sche." target="_blank" rel="noopener" class="offer-wa">oder direkt per WhatsApp</a>
+        </div>
       </div>
 
       <h3 class="price-subhead">Pflegepakete <span>– kombiniert günstiger als einzeln</span></h3>
@@ -573,6 +602,9 @@
             <label for="cf-service">Gewünschte Leistung</label>
             <select id="cf-service" name="service" required>
               <option value="" selected disabled>Bitte auswählen</option>
+              <optgroup label="Angebot" data-until="2026-12-31">
+                <option>Angebot: Innen + Handwäsche</option>
+              </optgroup>
               <optgroup label="Pakete">
                 <option>Basis-Paket</option>
                 <option>Premium-Paket</option>

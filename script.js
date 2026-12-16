@@ -1,3 +1,8 @@
+// Befristete Angebote nach Ablauf entfernen (data-until="JJJJ-MM-TT", gilt bis einschließlich diesem Tag)
+document.querySelectorAll('[data-until]').forEach((el) => {
+  if (Date.now() > new Date(`${el.dataset.until}T23:59:59`).getTime()) el.remove();
+});
+
 // Mobile Navigation
 const navToggle = document.getElementById('navToggle');
 const mobileNav = document.getElementById('mobileNav');
