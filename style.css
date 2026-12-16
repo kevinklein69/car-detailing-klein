@@ -629,8 +629,6 @@ section { padding: 96px 0; }
   text-align: center;
 }
 
-.offer-old { margin: 0; color: var(--muted); font-size: 0.95rem; }
-.offer-old s { text-decoration-thickness: 1.5px; }
 .offer .plan-price { margin: 2px 0 0; color: var(--gold-text); }
 .offer-note { margin: 0 0 18px; color: var(--muted); font-size: 0.85rem; }
 .offer-wa { margin-top: 12px; color: var(--wa); font-size: 0.92rem; font-weight: 600; }
