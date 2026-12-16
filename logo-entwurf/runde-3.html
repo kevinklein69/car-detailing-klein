@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo-Entwürfe Runde 3 – Sport-K</title>
+<style>
+  :root { --ink:#1c1a17; --gold:#c6a567; --bg:#f7f5f1; --line:#e8e2d8; --muted:#66605a; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  header { max-width:1200px; margin:0 auto; padding:48px 24px 8px; }
+  h1 { margin:0 0 6px; font-size:1.7rem; letter-spacing:-.02em; }
+  header p { margin:0; color:var(--muted); }
+  main { max-width:1200px; margin:0 auto; padding:24px; display:grid; gap:28px; }
+  .variant { background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  .variant h2 { margin:0; padding:18px 22px 4px; font-size:1.1rem; }
+  .variant h2 span { color:var(--gold); margin-right:8px; }
+  .variant > p { margin:0; padding:0 22px 16px; color:var(--muted); font-size:.95rem; }
+  .panels { display:grid; grid-template-columns:repeat(3,1fr); }
+  .panel { position:relative; display:flex; align-items:center; justify-content:center; padding:40px 24px; min-height:220px; }
+  .panel svg { width:100%; height:auto; }
+  .light { background:var(--bg); --main:#1c1a17; }
+  .dark  { background:#151311; --main:#f4efe6; }
+  .black { background:radial-gradient(circle at 50% 40%, #2a2622, #0d0c0b 75%); --main:url(#gold); }
+  .panel::after { content:attr(data-label); position:absolute; left:14px; top:10px; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#9a917f; }
+  @media (max-width:900px){ .panels{grid-template-columns:1fr;} }
+  .sport { font-family: "Avenir Next", "Futura", "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Runde 3 · Sport-K, mit mehr Wirkung</h1>
+  <p>Vier Weiterentwicklungen des Sport-K, ohne die kleine Unterzeile. Jeweils hell, dunkel und Schwarz-Gold.</p>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a6a2e"/>
+      <stop offset=".42" stop-color="#ead6a0"/>
+      <stop offset=".58" stop-color="#c6a567"/>
+      <stop offset="1" stop-color="#94743a"/>
+    </linearGradient>
+    <linearGradient id="goldH" x1="0" x2="1">
+      <stop offset="0" stop-color="#8a6a2e"/>
+      <stop offset=".35" stop-color="#ead6a0"/>
+      <stop offset=".7" stop-color="#c6a567"/>
+      <stop offset="1" stop-color="#c6a567" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#c6a567" stop-opacity="0"/><stop offset="1" stop-color="#d9bf86"/></linearGradient>
+    <linearGradient id="fadeR" x1="0" x2="1"><stop offset="0" stop-color="#d9bf86"/><stop offset="1" stop-color="#c6a567" stop-opacity="0"/></linearGradient>
+
+    <!-- Das Sport-K (Feld 0–130) -->
+    <clipPath id="kclip">
+      <polygon points="22,112 40,112 58,18 40,18"/>
+      <polygon points="48,56 92,18 116,18 44,78"/>
+      <polygon points="56,68 70,54 100,112 80,112"/>
+    </clipPath>
+    <symbol id="kmark" viewBox="0 0 130 130" overflow="visible">
+      <g clip-path="url(#kclip)">
+        <rect width="130" height="130" style="fill:var(--main)"/>
+        <polygon points="0,96 130,26 130,36 0,106" fill="url(#gold)"/>
+        <polygon points="0,110 130,40 130,43 0,113" fill="#c6a567" opacity=".8"/>
+      </g>
+    </symbol>
+
+    <!-- I: Speed -->
+    <symbol id="logo-i" viewBox="0 0 705 130">
+      <path d="M0 44H78M22 64H74M8 86H68" stroke="url(#fadeL)" stroke-width="3.5" stroke-linecap="round"/>
+      <use href="#kmark" x="50" y="0" width="130" height="130"/>
+      <text x="190" y="84" class="sport" font-size="56" font-style="italic" style="fill:var(--main)"><tspan font-weight="700" letter-spacing="4">KLEIN</tspan><tspan font-weight="400" letter-spacing="3" fill="#c6a567" dx="12">DETAILING</tspan></text>
+    </symbol>
+
+    <!-- J: Plakette -->
+    <mask id="plate-mask">
+      <polygon points="22,6 134,6 112,124 0,124" fill="#fff"/>
+      <g transform="translate(67 65) scale(.74) translate(-69 -65)">
+        <polygon points="22,112 40,112 58,18 40,18" fill="#000"/>
+        <polygon points="48,56 92,18 116,18 44,78" fill="#000"/>
+        <polygon points="56,68 70,54 100,112 80,112" fill="#000"/>
+      </g>
+    </mask>
+    <symbol id="logo-j" viewBox="0 0 430 130">
+      <rect width="140" height="130" fill="url(#gold)" mask="url(#plate-mask)"/>
+      <text x="158" y="80" class="sport" font-size="64" font-weight="700" font-style="italic" letter-spacing="6" style="fill:var(--main)">KLEIN</text>
+      <path d="M150 100H428" stroke="url(#fadeR)" stroke-width="2.4"/>
+      <path d="M150 108H360" stroke="url(#fadeR)" stroke-width="1" opacity=".6"/>
+    </symbol>
+
+    <!-- K: Swoosh -->
+    <symbol id="logo-k" viewBox="0 0 590 130">
+      <use href="#kmark" x="0" y="0" width="130" height="130"/>
+      <path d="M80 112H100C230 112 410 107 586 94C420 114 240 121 78 121Z" fill="url(#goldH)"/>
+      <text x="128" y="86" class="sport" font-size="54" font-style="italic" style="fill:var(--main)"><tspan font-weight="700" letter-spacing="4">LEIN</tspan><tspan font-weight="400" letter-spacing="3" fill="#c6a567" dx="16">DETAILING</tspan></text>
+    </symbol>
+
+    <!-- L: Zweizeilig mit Kontur -->
+    <symbol id="logo-l" viewBox="0 0 430 130">
+      <use href="#kmark" x="0" y="0" width="130" height="130"/>
+      <text x="132" y="60" class="sport" font-size="50" font-weight="700" font-style="italic" letter-spacing="5" style="fill:var(--main)">KLEIN</text>
+      <text x="122" y="112" class="sport" font-size="50" font-weight="700" font-style="italic" letter-spacing="2" fill="none" stroke="#c6a567" stroke-width="1.3">DETAILING</text>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <section class="variant">
+    <h2><span>I</span>Speed</h2>
+    <p>Goldene Tempolinien schießen ins „K“, dahinter „KLEIN DETAILING“ in einer Zeile: kräftig und Gold. Dynamisch wie ein Rennwagen.</p>
+    <div class="panels">
+      <div class="panel light" data-label="hell"><svg><use href="#logo-i"/></svg></div>
+      <div class="panel dark" data-label="dunkel"><svg><use href="#logo-i"/></svg></div>
+      <div class="panel black" data-label="schwarz-gold"><svg><use href="#logo-i"/></svg></div>
+    </div>
+  </section>
+
+  <section class="variant">
+    <h2><span>J</span>Plakette</h2>
+    <p>Das „K“ ist aus einer schräg gestellten Metallic-Goldplakette ausgestanzt, wie ein Typenschild am Heck. Daneben nur „KLEIN“ mit Glanzstrich. Am wuchtigsten.</p>
+    <div class="panels">
+      <div class="panel light" data-label="hell"><svg><use href="#logo-j"/></svg></div>
+      <div class="panel dark" data-label="dunkel"><svg><use href="#logo-j"/></svg></div>
+      <div class="panel black" data-label="schwarz-gold"><svg><use href="#logo-j"/></svg></div>
+    </div>
+  </section>
+
+  <section class="variant">
+    <h2><span>K</span>Swoosh</h2>
+    <p>Das „K“ ist zugleich der erste Buchstabe von „KLEIN“, sein Bein läuft in einen goldenen Schwung aus, der den ganzen Namen unterstreicht.</p>
+    <div class="panels">
+      <div class="panel light" data-label="hell"><svg><use href="#logo-k"/></svg></div>
+      <div class="panel dark" data-label="dunkel"><svg><use href="#logo-k"/></svg></div>
+      <div class="panel black" data-label="schwarz-gold"><svg><use href="#logo-k"/></svg></div>
+    </div>
+  </section>
+
+  <section class="variant">
+    <h2><span>L</span>Zweizeilig</h2>
+    <p>Großes „K“, rechts davon „KLEIN“ massiv und „DETAILING“ als goldene Konturschrift, beide gleich groß. Modern, fast wie ein Tuning-Label.</p>
+    <div class="panels">
+      <div class="panel light" data-label="hell"><svg style="max-width:330px"><use href="#logo-l"/></svg></div>
+      <div class="panel dark" data-label="dunkel"><svg style="max-width:330px"><use href="#logo-l"/></svg></div>
+      <div class="panel black" data-label="schwarz-gold"><svg style="max-width:330px"><use href="#logo-l"/></svg></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo-Entwürfe Runde 2 – Car Detailing Klein</title>
+<style>
+  :root { --ink:#1c1a17; --gold:#c6a567; --bg:#f7f5f1; --line:#e8e2d8; --muted:#66605a; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  header { max-width:1200px; margin:0 auto; padding:48px 24px 8px; }
+  h1 { margin:0 0 6px; font-size:1.7rem; letter-spacing:-.02em; }
+  header p { margin:0; color:var(--muted); }
+  main { max-width:1200px; margin:0 auto; padding:24px; display:grid; gap:28px; }
+  .variant { background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  .variant h2 { margin:0; padding:18px 22px 4px; font-size:1.1rem; }
+  .variant h2 span { color:var(--gold); margin-right:8px; }
+  .variant > p { margin:0; padding:0 22px 16px; color:var(--muted); font-size:.95rem; }
+  .panels { display:grid; grid-template-columns:repeat(3,1fr); }
+  .panel { display:flex; align-items:center; justify-content:center; padding:36px 24px; min-height:240px; }
+  .panel svg { width:100%; height:auto; }
+  .light { background:var(--bg); --main:#1c1a17; }
+  .dark  { background:#151311; --main:#f4efe6; }
+  .black { background:radial-gradient(circle at 50% 40%, #2a2622, #0d0c0b 75%); --main:url(#gold); }
+  .label { position:relative; }
+  .label::after { content:attr(data-label); position:absolute; left:14px; top:10px; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#9a917f; }
+  @media (max-width:900px){ .panels{grid-template-columns:1fr;} }
+
+  .serif { font-family: Didot, "Bodoni 72", "Bodoni MT", "Times New Roman", serif; }
+  .sans  { font-family: Optima, "Avenir Next", "Segoe UI", sans-serif; }
+  .sport { font-family: "Avenir Next", "Futura", "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Runde 2 · cooler &amp; edler</h1>
+  <p>Gold mit Metallic-Verlauf, mehr Bezug zum Auto und ein Glanz-Funkeln als Zeichen für Aufbereitung. Jeweils hell, dunkel und Schwarz-Gold.</p>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Metallic-Gold -->
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a6a2e"/>
+      <stop offset=".42" stop-color="#ead6a0"/>
+      <stop offset=".58" stop-color="#c6a567"/>
+      <stop offset="1" stop-color="#94743a"/>
+    </linearGradient>
+    <!-- Goldlinie, die an den Enden ausläuft -->
+    <linearGradient id="goldfade" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="425" y2="0">
+      <stop offset="0" stop-color="#c6a567" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#b8954f"/>
+      <stop offset=".55" stop-color="#ead6a0"/>
+      <stop offset=".8" stop-color="#c6a567"/>
+      <stop offset="1" stop-color="#c6a567" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#c6a567" stop-opacity="0"/><stop offset="1" stop-color="#c6a567"/></linearGradient>
+    <linearGradient id="fadeR" x1="0" x2="1"><stop offset="0" stop-color="#c6a567"/><stop offset="1" stop-color="#c6a567" stop-opacity="0"/></linearGradient>
+
+    <!-- Funkeln (4-zackiger Stern), Größe 1 -->
+    <path id="spark" d="M0-1C.1-.1.1-.1 1 0C.1.1.1.1 0 1C-.1.1-.1.1-1 0C-.1-.1-.1-.1 0-1Z"/>
+
+    <!-- E: Emblem -->
+    <symbol id="logo-e" viewBox="0 0 160 180">
+      <path d="M20 10H140L150 20V95C150 135 115 158 80 170C45 158 10 135 10 95V20Z" fill="#141210" stroke="url(#gold)" stroke-width="2.6"/>
+      <path d="M25 18H135L142 25V95C142 130 110 150 80 161C50 150 18 130 18 95V25Z" fill="none" stroke="#c6a567" stroke-width=".8" opacity=".8"/>
+      <text x="80" y="106" text-anchor="middle" class="serif" font-size="80" fill="url(#gold)">K</text>
+      <use href="#spark" transform="translate(108 46) scale(8)" fill="#f6ead0"/>
+      <use href="#spark" transform="translate(118 60) scale(3.5)" fill="#e8d29b"/>
+      <path d="M56 121H104" stroke="url(#gold)" stroke-width=".9"/>
+      <text x="83" y="140" text-anchor="middle" class="sans" font-size="12" letter-spacing="6" fill="#e8d29b">KLEIN</text>
+    </symbol>
+
+    <!-- F: Karosserielinie -->
+    <symbol id="logo-f" viewBox="0 0 440 205">
+      <path d="M20 118C60 114 95 108 125 100C160 64 205 34 255 32C295 32 325 52 350 78C378 86 405 96 425 110" fill="none" stroke="url(#goldfade)" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M90 108C190 100 300 100 400 106" fill="none" stroke="url(#goldfade)" stroke-width=".8" opacity=".6"/>
+      <use href="#spark" transform="translate(278 24) scale(10)" fill="#ead6a0"/>
+      <text x="229" y="172" text-anchor="middle" class="serif" font-size="58" letter-spacing="18" style="fill:var(--main)">KLEIN</text>
+      <text x="224" y="197" text-anchor="middle" class="sans" font-size="12" letter-spacing="8" fill="#c6a567">CAR DETAILING</text>
+    </symbol>
+
+    <!-- G: Sport-K mit Glanzstreifen -->
+    <clipPath id="kclip">
+      <polygon points="22,112 40,112 58,18 40,18"/>
+      <polygon points="48,56 92,18 116,18 44,78"/>
+      <polygon points="56,68 70,54 100,112 80,112"/>
+    </clipPath>
+    <symbol id="logo-g" viewBox="0 0 480 130">
+      <g clip-path="url(#kclip)">
+        <rect x="0" y="0" width="130" height="130" style="fill:var(--main)"/>
+        <polygon points="0,96 130,26 130,36 0,106" fill="url(#gold)"/>
+        <polygon points="0,110 130,40 130,43 0,113" fill="#c6a567" opacity=".8"/>
+      </g>
+      <text x="146" y="78" class="sport" font-size="54" font-weight="600" font-style="italic" letter-spacing="10" style="fill:var(--main)">KLEIN</text>
+      <path d="M150 90H470" stroke="url(#fadeR)" stroke-width="1"/>
+      <text x="150" y="112" class="sport" font-size="13" font-weight="500" letter-spacing="8.5" fill="#c6a567">CAR DETAILING</text>
+    </symbol>
+
+    <!-- H: Wortmarke mit Funkeln -->
+    <symbol id="logo-h" viewBox="0 0 440 150">
+      <text x="228" y="92" text-anchor="middle" class="serif" font-size="80" letter-spacing="16" style="fill:var(--main)">KLEIN</text>
+      <use href="#spark" transform="translate(404 30) scale(13)" fill="url(#gold)"/>
+      <use href="#spark" transform="translate(388 14) scale(5)" fill="#c6a567"/>
+      <path d="M40 120H140" stroke="url(#fadeL)" stroke-width="1"/>
+      <path d="M310 120H410" stroke="url(#fadeR)" stroke-width="1"/>
+      <text x="228" y="125" text-anchor="middle" class="sans" font-size="13" letter-spacing="7" fill="#c6a567">CAR DETAILING</text>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <section class="variant">
+    <h2><span>E</span>Emblem</h2>
+    <p>Wie ein Markenemblem am Auto: dunkles Wappen mit Metallic-Goldrand, „K“ in Gold und ein Glanz-Funkeln. Funktioniert auch als Aufkleber und Profilbild.</p>
+    <div class="panels">
+      <div class="panel light label" data-label="hell"><svg style="max-width:170px"><use href="#logo-e"/></svg></div>
+      <div class="panel dark label" data-label="dunkel"><svg style="max-width:170px"><use href="#logo-e"/></svg></div>
+      <div class="panel black label" data-label="schwarz-gold"><svg style="max-width:170px"><use href="#logo-e"/></svg></div>
+    </div>
+  </section>
+
+  <section class="variant">
+    <h2><span>F</span>Karosserielinie</h2>
+    <p>Eine einzige goldene Linie zeichnet die Silhouette eines Coupés, das Funkeln sitzt auf dem Dach wie ein Lichtreflex. Elegant, und man sieht sofort: hier geht es um Autos.</p>
+    <div class="panels">
+      <div class="panel light label" data-label="hell"><svg><use href="#logo-f"/></svg></div>
+      <div class="panel dark label" data-label="dunkel"><svg><use href="#logo-f"/></svg></div>
+      <div class="panel black label" data-label="schwarz-gold"><svg><use href="#logo-f"/></svg></div>
+    </div>
+  </section>
+
+  <section class="variant">
+    <h2><span>G</span>Sport-K</h2>
+    <p>Sportlich und modern: ein kantiges, schräg gestelltes „K“, durch das ein goldener Glanzstreifen läuft wie die Spiegelung im frisch polierten Lack.</p>
+    <div class="panels">
+      <div class="panel light label" data-label="hell"><svg><use href="#logo-g"/></svg></div>
+      <div class="panel dark label" data-label="dunkel"><svg><use href="#logo-g"/></svg></div>
+      <div class="panel black label" data-label="schwarz-gold"><svg><use href="#logo-g"/></svg></div>
+    </div>
+  </section>
+
+  <section class="variant">
+    <h2><span>H</span>Wortmarke mit Funkeln</h2>
+    <p>Die edle Schrift aus Runde 1, ergänzt um ein Glanz-Funkeln am „N“. Wirkt wie eine Luxusmarke, sagt aber trotzdem „glänzend sauber“.</p>
+    <div class="panels">
+      <div class="panel light label" data-label="hell"><svg><use href="#logo-h"/></svg></div>
+      <div class="panel dark label" data-label="dunkel"><svg><use href="#logo-h"/></svg></div>
+      <div class="panel black label" data-label="schwarz-gold"><svg><use href="#logo-h"/></svg></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

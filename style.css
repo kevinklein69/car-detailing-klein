@@ -188,45 +188,13 @@ section { padding: 96px 0; }
   white-space: nowrap;
 }
 
-.brand-mark {
-  position: relative;
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 1.3rem;
-  font-weight: 800;
-  letter-spacing: 0;
-  line-height: 1;
-  padding-bottom: 3px;
+.brand-logo {
+  display: block;
+  height: 46px;
+  width: auto;
 }
 
-.brand-mark::after {
-  content: "";
-  position: absolute;
-  left: 11px;
-  right: 11px;
-  bottom: 7px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--gold);
-}
-
-.site-footer .brand-mark { background: #fff; color: var(--ink); }
-
-.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
-
-.brand-text small {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold-text);
-}
+.site-footer .brand-logo { height: 52px; }
 
 .main-nav {
   display: flex;
@@ -906,8 +874,6 @@ section { padding: 96px 0; }
   color: rgba(255, 255, 255, 0.85);
 }
 
-.site-footer .brand-text small { color: var(--gold); }
-
 /* ---------- Mobile Kontaktleiste ---------- */
 
 .mobile-bar { display: none; }
@@ -1002,8 +968,7 @@ section { padding: 96px 0; }
   .services, .plans, .gallery { grid-template-columns: 1fr; }
   .service, .plan { padding: 26px 22px; }
   .contact-card { padding: 26px 22px; }
-  .brand-text { font-size: 0.98rem; }
-  .brand-text small { font-size: 0.62rem; }
+  .brand-logo { height: 38px; }
   .footer-links { margin-left: 0; }
   .hero-visual { padding: 0 0 32px 24px; }
   .hero-badge { top: 16px; padding: 10px 14px 10px 10px; }

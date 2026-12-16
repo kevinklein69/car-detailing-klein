@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo-Entwürfe – Car Detailing Klein</title>
+<style>
+  :root { --ink:#1c1a17; --gold:#c6a567; --bg:#f7f5f1; --line:#e8e2d8; --muted:#66605a; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  header { max-width:1100px; margin:0 auto; padding:48px 24px 8px; }
+  h1 { margin:0 0 6px; font-size:1.7rem; letter-spacing:-.02em; }
+  header p { margin:0; color:var(--muted); }
+  main { max-width:1100px; margin:0 auto; padding:24px; display:grid; gap:28px; }
+  .variant { background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  .variant h2 { margin:0; padding:18px 22px 4px; font-size:1.1rem; }
+  .variant h2 span { color:var(--gold); margin-right:8px; }
+  .variant > p { margin:0; padding:0 22px 16px; color:var(--muted); font-size:.95rem; }
+  .panels { display:grid; grid-template-columns:1fr 1fr; }
+  .panel { display:flex; align-items:center; justify-content:center; padding:36px 20px; min-height:260px; }
+  .panel.light { background:var(--bg); color:var(--ink); }
+  .panel.dark { background:#1c1a17; color:#f7f5f1; }
+  .panel svg { width:100%; height:auto; }
+  .small { display:flex; gap:24px; align-items:center; padding:14px 22px; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted); }
+  .small svg { height:44px; width:auto; color:var(--ink); }
+  @media (max-width:760px){ .panels{grid-template-columns:1fr;} }
+
+  /* Schriften: Serif für den Namen, ruhige Antiqua-Grotesk für Zusatzzeilen */
+  .serif { font-family: Didot, "Bodoni 72", "Bodoni MT", "Times New Roman", serif; }
+  .sans  { font-family: Optima, "Avenir Next", "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Logo-Entwürfe · Car Detailing Klein</h1>
+  <p>Vier Richtungen in den Farben der Website (Anthrazit + Gold). Jeweils auf hellem und dunklem Grund sowie klein.</p>
+</header>
+
+<!-- Wiederverwendbare Logos als Symbole -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- A: Wappen -->
+    <symbol id="logo-a" viewBox="0 0 240 300">
+      <path d="M50 20H190V110C190 155 160 178 120 194C80 178 50 155 50 110Z" fill="none" stroke="#c6a567" stroke-width="1.6"/>
+      <path d="M58 28H182V110C182 150 155 170 120 185C85 170 58 150 58 110Z" fill="none" stroke="#c6a567" stroke-width=".7"/>
+      <text x="120" y="134" text-anchor="middle" class="serif" font-size="96" fill="currentColor">K</text>
+      <rect x="116.5" y="152" width="7" height="7" transform="rotate(45 120 155.5)" fill="#c6a567"/>
+      <text x="127" y="248" text-anchor="middle" class="serif" font-size="40" letter-spacing="14" fill="currentColor">KLEIN</text>
+      <path d="M72 264H168" stroke="#c6a567" stroke-width="1"/>
+      <text x="123" y="286" text-anchor="middle" class="sans" font-size="12" letter-spacing="6" fill="currentColor">CAR DETAILING</text>
+    </symbol>
+
+    <!-- B: Siegel -->
+    <symbol id="logo-b" viewBox="0 0 240 240">
+      <path id="arc-top" d="M34 120A86 86 0 0 1 206 120" fill="none"/>
+      <path id="arc-bot" d="M25 120A95 95 0 0 0 215 120" fill="none"/>
+      <circle cx="120" cy="120" r="112" fill="none" stroke="#c6a567" stroke-width="1.6"/>
+      <circle cx="120" cy="120" r="106" fill="none" stroke="#c6a567" stroke-width=".7"/>
+      <circle cx="120" cy="120" r="76" fill="none" stroke="#c6a567" stroke-width=".7"/>
+      <text class="sans" font-size="13" letter-spacing="5" fill="currentColor"><textPath href="#arc-top" startOffset="50%" text-anchor="middle">CAR DETAILING</textPath></text>
+      <text class="sans" font-size="11" letter-spacing="5" fill="currentColor"><textPath href="#arc-bot" startOffset="50%" text-anchor="middle">WEIDEN</textPath></text>
+      <rect x="26" y="117" width="6" height="6" transform="rotate(45 29 120)" fill="#c6a567"/>
+      <rect x="208" y="117" width="6" height="6" transform="rotate(45 211 120)" fill="#c6a567"/>
+      <text x="120" y="142" text-anchor="middle" class="serif" font-size="84" fill="currentColor">K</text>
+      <path d="M100 152H140" stroke="#c6a567" stroke-width="1"/>
+      <text x="123" y="170" text-anchor="middle" class="serif" font-size="13" letter-spacing="5" fill="currentColor">KLEIN</text>
+    </symbol>
+
+    <!-- C: Wortmarke -->
+    <symbol id="logo-c" viewBox="0 0 440 140">
+      <text x="229" y="82" text-anchor="middle" class="serif" font-size="74" letter-spacing="18" fill="currentColor">KLEIN</text>
+      <path d="M40 108H128M312 108H400" stroke="#c6a567" stroke-width="1"/>
+      <text x="223" y="113" text-anchor="middle" class="sans" font-size="13" letter-spacing="6" fill="currentColor">CAR DETAILING</text>
+    </symbol>
+
+    <!-- D: Raute + Schriftzug quer -->
+    <symbol id="logo-d" viewBox="0 0 470 130">
+      <path d="M65 8L122 65L65 122L8 65Z" fill="none" stroke="#c6a567" stroke-width="1.6"/>
+      <path d="M65 17L113 65L65 113L17 65Z" fill="none" stroke="#c6a567" stroke-width=".7"/>
+      <path d="M53 42V88M53 69L78 42M61 62L80 88" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="square"/>
+      <path d="M150 32V98" stroke="#c6a567" stroke-width="1"/>
+      <text x="174" y="74" class="serif" font-size="52" letter-spacing="11" fill="currentColor">KLEIN</text>
+      <text x="176" y="100" class="sans" font-size="12" letter-spacing="4.6" fill="currentColor">CAR DETAILING · WEIDEN</text>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <section class="variant">
+    <h2><span>A</span>Wappen</h2>
+    <p>Klassisch und hochwertig: Monogramm „K“ in einem doppelt umrandeten Wappen, darunter der Name. Wirkt wie eine Manufaktur.</p>
+    <div class="panels">
+      <div class="panel light"><svg style="max-width:200px"><use href="#logo-a"/></svg></div>
+      <div class="panel dark"><svg style="max-width:200px"><use href="#logo-a"/></svg></div>
+    </div>
+    <div class="small">Klein: <svg viewBox="0 0 240 300"><use href="#logo-a"/></svg></div>
+  </section>
+
+  <section class="variant">
+    <h2><span>B</span>Siegel</h2>
+    <p>Rundes Emblem mit umlaufender Schrift – funktioniert gut als Aufkleber, Stempel, Profilbild oder auf Poloshirts.</p>
+    <div class="panels">
+      <div class="panel light"><svg style="max-width:220px"><use href="#logo-b"/></svg></div>
+      <div class="panel dark"><svg style="max-width:220px"><use href="#logo-b"/></svg></div>
+    </div>
+    <div class="small">Klein: <svg viewBox="0 0 240 240"><use href="#logo-b"/></svg></div>
+  </section>
+
+  <section class="variant">
+    <h2><span>C</span>Reine Wortmarke</h2>
+    <p>Reduziert, wie bei Uhren- oder Modemarken: nur der Name in breiter Serifenschrift, feine Goldlinien. Am edelsten, aber ohne Bildzeichen.</p>
+    <div class="panels">
+      <div class="panel light"><svg style="max-width:380px"><use href="#logo-c"/></svg></div>
+      <div class="panel dark"><svg style="max-width:380px"><use href="#logo-c"/></svg></div>
+    </div>
+    <div class="small">Klein: <svg viewBox="0 0 440 140"><use href="#logo-c"/></svg></div>
+  </section>
+
+  <section class="variant">
+    <h2><span>D</span>Raute + Schriftzug</h2>
+    <p>Querformat für Website-Kopf, Rechnungen und Visitenkarten. Das „K“ greift dein bisheriges Favicon auf, die Raute steht allein auch als App-Icon.</p>
+    <div class="panels">
+      <div class="panel light"><svg style="max-width:400px"><use href="#logo-d"/></svg></div>
+      <div class="panel dark"><svg style="max-width:400px"><use href="#logo-d"/></svg></div>
+    </div>
+    <div class="small">Klein: <svg viewBox="0 0 470 130"><use href="#logo-d"/></svg></div>
+  </section>
+</main>
+</body>
+</html>

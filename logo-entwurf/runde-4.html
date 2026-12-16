@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo-Entwürfe Runde 4 – Speed × Zweizeilig</title>
+<style>
+  :root { --ink:#1c1a17; --gold:#c6a567; --bg:#f7f5f1; --line:#e8e2d8; --muted:#66605a; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  header.page { max-width:1200px; margin:0 auto; padding:48px 24px 8px; }
+  h1 { margin:0 0 6px; font-size:1.7rem; letter-spacing:-.02em; }
+  header.page p { margin:0; color:var(--muted); }
+  main { max-width:1200px; margin:0 auto; padding:24px; display:grid; gap:28px; }
+  .variant { background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  .variant h2 { margin:0; padding:18px 22px 4px; font-size:1.1rem; }
+  .variant h2 span { color:var(--gold); margin-right:8px; }
+  .variant > p { margin:0; padding:0 22px 16px; color:var(--muted); font-size:.95rem; }
+  .panels { display:grid; grid-template-columns:repeat(3,1fr); }
+  .panel { position:relative; display:flex; align-items:center; justify-content:center; padding:44px 28px; min-height:230px; }
+  .panel svg { width:100%; height:auto; }
+  .light { background:var(--bg); --main:#1c1a17; --accent:#8a6a2e; }
+  .dark  { background:#151311; --main:#f4efe6; --accent:#c6a567; }
+  .black { background:radial-gradient(circle at 50% 40%, #2a2622, #0d0c0b 75%); --main:url(#gold); --accent:#c6a567; }
+  .panel::after { content:attr(data-label); position:absolute; left:14px; top:10px; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#9a917f; }
+  @media (max-width:900px){ .panels{grid-template-columns:1fr;} }
+  .sport { font-family: "Avenir Next", "Futura", "Segoe UI", sans-serif; }
+
+  /* Website-Vorschau */
+  .mock { --main:#1c1a17; --accent:#8a6a2e; background:#fff; }
+  .mock-bar { display:flex; align-items:center; justify-content:space-between; padding:16px 28px; border-bottom:1px solid var(--line); }
+  .mock-bar svg { height:48px; width:auto; }
+  .mock-bar nav { display:flex; gap:26px; font-size:.95rem; color:var(--muted); }
+  .mock-bar nav b { background:var(--ink); color:#fff; padding:9px 16px; border-radius:999px; font-weight:600; }
+  .mock-hero { padding:44px 28px; background:var(--bg); color:var(--muted); }
+  .mock-hero strong { display:block; font-size:2rem; color:var(--ink); letter-spacing:-.02em; margin-bottom:6px; }
+  .mock-icons { display:flex; gap:28px; align-items:center; padding:22px 28px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+  .mock-icons .app { width:64px; height:64px; border-radius:15px; background:#151311; display:grid; place-items:center; --main:#f4efe6; }
+  .mock-icons .app svg { width:46px; height:46px; }
+  .mock-icons .fav { width:20px; height:20px; border-radius:5px; background:#151311; display:grid; place-items:center; --main:#f4efe6; }
+  .mock-icons .fav svg { width:16px; height:16px; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Runde 4 · Speed × Zweizeilig</h1>
+  <p>Die Tempolinien aus „Speed“ und der zweizeilige Aufbau mit goldener Konturschrift. Drei Varianten, dazu eine Vorschau auf der Website.</p>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a6a2e"/>
+      <stop offset=".42" stop-color="#ead6a0"/>
+      <stop offset=".58" stop-color="#c6a567"/>
+      <stop offset="1" stop-color="#94743a"/>
+    </linearGradient>
+    <linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#c6a567" stop-opacity="0"/><stop offset="1" stop-color="#d9bf86"/></linearGradient>
+    <linearGradient id="lineR" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="468" y2="0"><stop offset="0" stop-color="#d9bf86"/><stop offset="1" stop-color="#c6a567" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fadeR" x1="0" x2="1"><stop offset="0" stop-color="#d9bf86"/><stop offset="1" stop-color="#c6a567" stop-opacity="0"/></linearGradient>
+
+    <!-- Sport-K (Feld 0–130) -->
+    <clipPath id="kclip">
+      <polygon points="22,112 40,112 58,18 40,18"/>
+      <polygon points="48,56 92,18 116,18 44,78"/>
+      <polygon points="56,68 70,54 100,112 80,112"/>
+    </clipPath>
+    <symbol id="kmark" viewBox="0 0 130 130" overflow="visible">
+      <g clip-path="url(#kclip)">
+        <rect width="130" height="130" style="fill:var(--main)"/>
+        <polygon points="0,96 130,26 130,36 0,106" fill="url(#gold)"/>
+        <polygon points="0,110 130,40 130,43 0,113" fill="#c6a567" opacity=".8"/>
+      </g>
+    </symbol>
+    <!-- Tempolinien + K (Feld 0–180) -->
+    <symbol id="kspeed" viewBox="0 0 180 130" overflow="visible">
+      <path d="M0 44H78M22 64H74M8 86H68" stroke="url(#fadeL)" stroke-width="3.5" stroke-linecap="round"/>
+      <use href="#kmark" x="50" y="0" width="130" height="130"/>
+    </symbol>
+
+    <!-- M1: Speed + Zweizeilig -->
+    <symbol id="logo-m1" viewBox="0 0 470 130">
+      <use href="#kspeed" width="180" height="130"/>
+      <text x="182" y="60" class="sport" font-size="50" font-weight="700" font-style="italic" letter-spacing="5" style="fill:var(--main)">KLEIN</text>
+      <text x="172" y="112" class="sport" font-size="50" font-weight="700" font-style="italic" letter-spacing="2" fill="none" stroke-width="2" style="stroke:var(--accent)">DETAILING</text>
+    </symbol>
+
+    <!-- M2: mit durchgezogener Tempolinie zwischen den Zeilen -->
+    <symbol id="logo-m2" viewBox="0 0 470 130">
+      <use href="#kspeed" width="180" height="130"/>
+      <text x="182" y="60" class="sport" font-size="50" font-weight="700" font-style="italic" letter-spacing="5" style="fill:var(--main)">KLEIN</text>
+      <path d="M150 69H468" stroke="url(#lineR)" stroke-width="2.2" stroke-linecap="round"/>
+      <text x="172" y="116" class="sport" font-size="50" font-weight="700" font-style="italic" letter-spacing="2" fill="none" stroke-width="2" style="stroke:var(--accent)">DETAILING</text>
+    </symbol>
+
+    <!-- M3: hochkant, für Profilbild / Aufkleber / Shirt -->
+    <symbol id="logo-m3" viewBox="0 0 300 250">
+      <use href="#kspeed" x="58" y="0" width="180" height="130"/>
+      <text x="152" y="180" text-anchor="middle" class="sport" font-size="52" font-weight="700" font-style="italic" letter-spacing="5" style="fill:var(--main)">KLEIN</text>
+      <text x="150" y="234" text-anchor="middle" class="sport" font-size="44" font-weight="700" font-style="italic" letter-spacing="2" fill="none" stroke-width="1.9" style="stroke:var(--accent)">DETAILING</text>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <section class="variant">
+    <h2><span>M1</span>Speed × Zweizeilig</h2>
+    <p>Tempolinien ziehen ins „K“, rechts „KLEIN“ massiv, darunter „DETAILING“ als goldene Konturschrift.</p>
+    <div class="panels">
+      <div class="panel light" data-label="hell"><svg><use href="#logo-m1"/></svg></div>
+      <div class="panel dark" data-label="dunkel"><svg><use href="#logo-m1"/></svg></div>
+      <div class="panel black" data-label="schwarz-gold"><svg><use href="#logo-m1"/></svg></div>
+    </div>
+  </section>
+
+  <section class="variant">
+    <h2><span>M2</span>Mit Tempolinie zwischen den Zeilen</h2>
+    <p>Wie M1, aber eine goldene Linie läuft aus dem „K“ heraus zwischen den beiden Zeilen durch. Noch mehr Bewegung.</p>
+    <div class="panels">
+      <div class="panel light" data-label="hell"><svg><use href="#logo-m2"/></svg></div>
+      <div class="panel dark" data-label="dunkel"><svg><use href="#logo-m2"/></svg></div>
+      <div class="panel black" data-label="schwarz-gold"><svg><use href="#logo-m2"/></svg></div>
+    </div>
+  </section>
+
+  <section class="variant">
+    <h2><span>M3</span>Hochkant</h2>
+    <p>Dieselben Teile untereinander, für Profilbild, Aufkleber, Shirt-Rücken oder die Heckscheibe.</p>
+    <div class="panels">
+      <div class="panel light" data-label="hell"><svg style="max-width:240px"><use href="#logo-m3"/></svg></div>
+      <div class="panel dark" data-label="dunkel"><svg style="max-width:240px"><use href="#logo-m3"/></svg></div>
+      <div class="panel black" data-label="schwarz-gold"><svg style="max-width:240px"><use href="#logo-m3"/></svg></div>
+    </div>
+  </section>
+
+  <section class="variant mock">
+    <h2><span>↳</span>So sähe es auf der Website aus</h2>
+    <p>Kopfzeile mit M1, darunter App-Icon und Favicon (nur das „K“).</p>
+    <div class="mock-bar">
+      <svg viewBox="0 0 470 130"><use href="#logo-m1"/></svg>
+      <nav><span>Leistungen</span><span>Preise</span><span>Über mich</span><b>Anfrage</b></nav>
+    </div>
+    <div class="mock-hero"><strong>Fahrzeugaufbereitung in Weiden</strong>Beispieltext – hier stünde dein Hero-Bereich.</div>
+    <div class="mock-icons">
+      App-Icon: <span class="app"><svg viewBox="0 0 130 130"><use href="#kmark"/></svg></span>
+      Favicon: <span class="fav"><svg viewBox="0 0 130 130"><use href="#kmark"/></svg></span>
+    </div>
+  </section>
+</main>
+</body>
+</html>
