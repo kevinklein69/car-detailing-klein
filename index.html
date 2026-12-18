@@ -65,14 +65,16 @@
     "name": "Leistungen",
     "itemListElement": [
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Innenaufbereitung" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 110, "priceCurrency": "EUR" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Innenaufbereitung intensiv (inkl. Sitz- und Teppichshampoo)" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 170, "priceCurrency": "EUR" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Qualitätshandwäsche" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 55, "priceCurrency": "EUR" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Glanzpolitur" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 135, "priceCurrency": "EUR" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Glanzpolitur einstufig" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 135, "priceCurrency": "EUR" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Glanzpolitur zweistufig" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 240, "priceCurrency": "EUR" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Keramikversiegelung" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 585, "priceCurrency": "EUR" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lederpflege" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 55, "priceCurrency": "EUR" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kratzerentfernung" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 20, "priceCurrency": "EUR" } },
       { "@type": "Offer", "name": "Angebot: Innenaufbereitung + Qualitätswäsche", "itemOffered": { "@type": "Service", "name": "Innenaufbereitung und Qualitätswäsche" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 149, "priceCurrency": "EUR" }, "validThrough": "2026-12-31" },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pflegepaket Basis" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 245, "priceCurrency": "EUR" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pflegepaket Premium" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 300, "priceCurrency": "EUR" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pflegepaket Premium" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 340, "priceCurrency": "EUR" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pflegepaket Deluxe" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 760, "priceCurrency": "EUR" } }
     ]
   }
@@ -365,7 +367,7 @@
         <div class="plan is-featured">
           <span class="badge">Beliebt</span>
           <h3>Premium</h3>
-          <p class="plan-price"><span>ab</span> <b class="js-price" data-prices="300,355,410,495">355</b> €</p>
+          <p class="plan-price"><span>ab</span> <b class="js-price" data-prices="340,400,460,560">400</b> €</p>
           <p class="plan-sub">Spürbar mehr Tiefenglanz</p>
           <ul>
             <li>Innenaufbereitung inkl. Sitzshampoonierung</li>
@@ -395,12 +397,20 @@
             <span class="price-value"><span>ab</span> <b class="js-price" data-prices="110,130,150,180">130</b> €</span>
           </li>
           <li>
+            <span class="price-name">Innenaufbereitung intensiv<small>inkl. Sitz- &amp; Teppichshampoo</small></span>
+            <span class="price-value"><span>ab</span> <b class="js-price" data-prices="170,200,230,280">200</b> €</span>
+          </li>
+          <li>
             <span class="price-name">Qualitätshandwäsche</span>
             <span class="price-value"><span>ab</span> <b class="js-price" data-prices="55,65,75,90">65</b> €</span>
           </li>
           <li>
-            <span class="price-name">Glanzpolitur<small>ein- oder zweistufig</small></span>
+            <span class="price-name">Glanzpolitur einstufig<small>frischt Glanz auf, entfernt leichte Swirls</small></span>
             <span class="price-value"><span>ab</span> <b class="js-price" data-prices="135,160,185,225">160</b> €</span>
+          </li>
+          <li>
+            <span class="price-name">Glanzpolitur zweistufig<small>entfernt auch tiefere Kratzer &amp; Hologramme</small></span>
+            <span class="price-value"><span>ab</span> <b class="js-price" data-prices="240,280,320,390">280</b> €</span>
           </li>
           <li>
             <span class="price-name">Keramikversiegelung<small>inkl. Wäsche &amp; Vorbereitung</small></span>
@@ -611,8 +621,10 @@
               </optgroup>
               <optgroup label="Einzelleistungen">
                 <option>Innenaufbereitung</option>
+                <option>Innenaufbereitung intensiv</option>
                 <option>Qualitätshandwäsche</option>
-                <option>Glanzpolitur</option>
+                <option>Glanzpolitur einstufig</option>
+                <option>Glanzpolitur zweistufig</option>
                 <option>Keramikversiegelung</option>
                 <option>Lederpflege</option>
                 <option>Kratzerentfernung</option>

@@ -5,8 +5,11 @@ export const SERVICES = [
   'Premium-Paket',
   'Deluxe-Paket',
   'Innenaufbereitung',
+  'Innenaufbereitung intensiv',
   'Qualitätshandwäsche',
-  'Glanzpolitur',
+  'Glanzpolitur einstufig',
+  'Glanzpolitur zweistufig',
+  'Glanzpolitur', // alter Eintrag – für noch offene alte Seitenversionen
   'Keramikversiegelung',
   'Lederpflege',
   'Kratzerentfernung',
