@@ -7,9 +7,12 @@ export const SERVICES = [
   'Innenaufbereitung',
   'Innenaufbereitung intensiv',
   'Qualitätshandwäsche',
+  'Einstufige Politur',
+  'Zweistufige Politur',
+  // alte Bezeichnungen – für noch offene ältere Seitenversionen
+  'Glanzpolitur',
   'Glanzpolitur einstufig',
   'Glanzpolitur zweistufig',
-  'Glanzpolitur', // alter Eintrag – für noch offene alte Seitenversionen
   'Keramikversiegelung',
   'Lederpflege',
   'Kratzerentfernung',
